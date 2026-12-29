@@ -1,7 +1,8 @@
 import Image from "next/image";
 
-import { portfolio } from "@/data/portfolio";
 import { FooterYear } from "@/components/layout/FooterYear";
+import { ProjectRouteMap } from "@/components/portfolio/ProjectRouteMap";
+import { portfolio } from "@/data/portfolio";
 
 export default function Page() {
   const lead = portfolio.projects[0];
@@ -9,79 +10,180 @@ export default function Page() {
   return (
     <>
       <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Erwin Gamalong, home">EG<span> / </span>WORKS</a>
-        <nav aria-label="Main navigation">
-          <a href="#work">Selected work</a>
+        <a className="wordmark" href="#top" aria-label="Erwin Gamalong, home">
+          <span className="wordmark__seal" aria-hidden="true">EG</span>
+          <span>ERWIN GAMALONG</span>
+        </a>
+        <nav className="site-nav" aria-label="Main navigation">
+          <a href="#work">Work</a>
           <a href="#experience">Experience</a>
           <a href="#about">About</a>
-          <a className="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+          <a href="#contact">Contact</a>
         </nav>
+        <a className="resume-link" href={portfolio.resume} target="_blank" rel="noreferrer">
+          Resume
+        </a>
       </header>
 
       <main id="top">
         <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="instrument-label"><span className="status-light" /> Caloocan City, Philippines <span className="label-divider">/</span> Open to opportunities</p>
-            <h1 id="hero-title">I build useful<br /><span>things that work.</span></h1>
-            <p className="hero-intro">I’m Erwin Gamalong — a full-stack developer and technical support practitioner who turns messy workflows into tools people can actually use.</p>
-            <div className="hero-links">
-              <a className="signal-button" href="#work">Explore the work <span aria-hidden="true">↘</span></a>
-              <a className="text-link" href="/documents/resume.pdf" target="_blank" rel="noreferrer">Resume <span aria-hidden="true">↗</span></a>
+          <div className="hero-layout">
+            <div className="hero-copy">
+              <p className="location-label">{portfolio.location}</p>
+              <h1 id="hero-title">Erwin<br /><span>Gamalong</span></h1>
+              <p className="hero-role">{portfolio.title}</p>
+              <p className="hero-intro">{portfolio.introduction}</p>
+              <a className="route-action" href="#work">
+                <span className="route-action__marker" aria-hidden="true" />
+                {portfolio.copy.heroAction}
+              </a>
             </div>
-            <p className="hero-note"><span className="note-mark" aria-hidden="true"><i /><i /></span> Off the clock: Hatsune Miku fan.</p>
+
+            <ProjectRouteMap
+              stops={portfolio.routeStops}
+              leadImage={lead.image}
+              leadImageAlt={lead.imageAlt}
+            />
           </div>
-          <a className="lead-project" href={lead.href} target="_blank" rel="noreferrer" aria-label="Open Hytec Power virtual tour">
-            <div className="lead-project__top"><span>FIELD NOTE 001</span><span>HYTEC POWER INC. <b>↗</b></span></div>
-            <div className="lead-project__image-wrap">
-              <Image src={lead.image} alt={lead.imageAlt} fill priority sizes="(max-width: 850px) 100vw, 56vw" />
-              <span className="image-index">3D / CMS</span>
-            </div>
-            <div className="lead-project__caption"><span>Virtual tour + content system</span><span>Open project ↗</span></div>
-          </a>
-          <div className="proof-strip" aria-label="Selected project experience">
-            {portfolio.proof.map((item) => <div className="proof-item" key={item.value}><strong>{item.value}</strong><span>{item.label}</span></div>)}
+
+          <div className="hero-foot">
+            <span>{portfolio.copy.routeSummary}</span>
+            <a href="#work">{portfolio.copy.routeContinue}</a>
           </div>
         </section>
 
-        <section className="work-section section-frame" id="work" aria-labelledby="work-title">
-          <div className="section-heading"><p className="instrument-label">Selected work / 2025—26</p><h2 id="work-title">Built for real workflows.</h2><p>Interfaces are only part of the job. I care about the content, handoffs, and systems that make them hold up.</p></div>
-          <div className="work-list">
+        <section className="work-section" id="work" aria-labelledby="work-title">
+          <div className="section-lead">
+            <h2 id="work-title">{portfolio.copy.workTitle}</h2>
+            <p>{portfolio.copy.workLead}</p>
+          </div>
+
+          <div className="project-route">
             {portfolio.projects.map((project, index) => (
-              <article className="work-row" key={project.name}>
-                <span className="work-index">0{index + 1}</span>
-                <div><p className="work-kind">{project.kind}</p><h3>{project.name}</h3><p className="work-description">{project.description}</p><div className="work-tags">{project.stack.map((item) => <span key={item}>{item}</span>)}</div></div>
-                <div className="work-thumb"><Image src={project.image} alt="" fill sizes="(max-width: 760px) 0px, 16vw" /></div>
-                <a className="row-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`Open ${project.name}`}>↗</a>
+              <article
+                className={"project-stop project-stop--" + (index === 0 ? "lead" : "second")}
+                id={project.id}
+                key={project.id}
+              >
+                <div className="project-stop__index" aria-hidden="true">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <i />
+                </div>
+                <div className="project-stop__copy">
+                  <p className="project-stop__kind">{project.kind}</p>
+                  <h3>{project.name}</h3>
+                  <p className="project-stop__description">{project.description}</p>
+                  <ul className="project-stack" aria-label={project.name + " tools and methods"}>
+                    {project.stack.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                  <a className="project-link" href={project.href} target="_blank" rel="noreferrer">
+                    {project.linkLabel}
+                  </a>
+                </div>
+                <a
+                  className="project-stop__image"
+                  href={project.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={project.linkLabel + " (opens in a new tab)"}
+                >
+                  <Image
+                    src={project.image}
+                    alt={project.imageAlt}
+                    fill
+                    sizes="(max-width: 760px) 92vw, 51vw"
+                  />
+                  <span className="image-caption">{project.kind}</span>
+                </a>
+              </article>
+            ))}
+          </div>
+
+          <aside className="evidence-strip" aria-label="Project evidence">
+            <p className="evidence-strip__title">{portfolio.copy.evidenceTitle}</p>
+            {portfolio.proof.map((item) => (
+              <div className="evidence-point" key={item.label}>
+                <strong>{item.value}</strong>
+                <span>{item.label}</span>
+              </div>
+            ))}
+          </aside>
+        </section>
+
+        <section className="experience-section" id="experience" aria-labelledby="experience-title">
+          <div className="experience-heading">
+            <h2 id="experience-title">{portfolio.copy.experienceTitle}</h2>
+            <p>{portfolio.copy.experienceLead}</p>
+          </div>
+          <div className="experience-route">
+            {portfolio.experience.map((item) => (
+              <article className="experience-stop" id={item.id} key={item.id}>
+                <div className="experience-stop__marker" aria-hidden="true"><span /></div>
+                <p className="experience-stop__date">{item.date}</p>
+                <div className="experience-stop__copy">
+                  <h3>{item.role}</h3>
+                  <p className="experience-stop__org">{item.org}</p>
+                  <p>{item.description}</p>
+                </div>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="experience-section" id="experience" aria-labelledby="experience-title">
-          <div className="section-frame experience-layout">
-            <div className="section-heading"><p className="instrument-label">Experience / in practice</p><h2 id="experience-title">From requirements<br />to the last detail.</h2><p>Development, documentation, and hands-on support have been parts of the same job.</p></div>
-            <div className="timeline">
-              {portfolio.experience.map((item) => <article className="timeline-item" key={`${item.org}-${item.role}`}><p className="timeline-date">{item.date}</p><div><h3>{item.role}</h3><p className="timeline-org">{item.org}</p><p className="timeline-copy">{item.description}</p></div></article>)}
-            </div>
+        <section className="capabilities-section" aria-labelledby="capabilities-title">
+          <div className="capabilities-heading">
+            <h2 id="capabilities-title">{portfolio.copy.capabilitiesTitle}</h2>
+          </div>
+          <div className="capability-routes">
+            {portfolio.capabilities.map((group, index) => (
+              <div className={"capability-route capability-route--" + (index + 1)} key={group.name}>
+                <h3>{group.name}</h3>
+                <ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
+            ))}
           </div>
         </section>
 
-        <section className="capabilities-section section-frame" aria-labelledby="capabilities-title">
-          <div className="section-heading"><p className="instrument-label">Working range</p><h2 id="capabilities-title">A practical toolkit.</h2></div>
-          <div className="capability-list">{portfolio.capabilities.map((group) => <div className="capability-row" key={group.name}><h3>{group.name}</h3><p>{group.items.join("  /  ")}</p></div>)}</div>
-        </section>
-
         <section className="about-section" id="about" aria-labelledby="about-title">
-          <div className="section-frame about-layout"><p className="instrument-label">A little context</p><div><h2 id="about-title">Good work is a team sport.</h2><p>{portfolio.about}</p><p className="about-school">B.S. Information Technology <span>/</span> Quezon City University <span>/</span> 2026</p></div></div>
+          <div className="about-copy">
+            <h2 id="about-title">{portfolio.copy.aboutTitle}</h2>
+            <p>{portfolio.about}</p>
+            <p className="education-line">{portfolio.copy.education}</p>
+          </div>
+          <div className="about-ticket" aria-label="Personal note">
+            <span>OFF THE ROUTE</span>
+            <strong>{portfolio.copy.personalLabel}</strong>
+            <small>{portfolio.copy.personalDetail}</small>
+          </div>
         </section>
 
-        <section className="contact-section section-frame" id="contact" aria-labelledby="contact-title">
-          <p className="instrument-label">End of the line / start a conversation</p><h2 id="contact-title">Have a real problem<br />to solve?</h2><a className="contact-email" href={`mailto:${portfolio.email}`}>{portfolio.email} <span aria-hidden="true">↗</span></a>
-          <div className="contact-socials"><a href="https://github.com/SyzygyG" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/gamalongerwin" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="tel:+639508270857">+63 950 827 0857</a></div>
+        <section className="contact-section" id="contact" aria-labelledby="contact-title">
+          <div className="contact-copy">
+            <h2 id="contact-title">{portfolio.copy.contactTitle}</h2>
+            <p>{portfolio.copy.contactLead}</p>
+          </div>
+          <div className="contact-actions">
+            <a className="contact-email" href={"mailto:" + portfolio.email}>{portfolio.email}</a>
+            <a className="contact-phone" href={portfolio.phoneHref}>{portfolio.phone}</a>
+            <div className="contact-socials">
+              {portfolio.socials.map((social) => (
+                <a href={social.href} key={social.label} target="_blank" rel="noreferrer">
+                  {social.label}
+                </a>
+              ))}
+            </div>
+          </div>
         </section>
       </main>
 
-      <footer className="site-footer"><a className="wordmark" href="#top">EG<span> / </span>WORKS</a><p>© <FooterYear /> Erwin Gamalong. Made with care in the Philippines.</p><a href="#top">Back to top ↑</a></footer>
+      <footer className="site-footer">
+        <a className="wordmark" href="#top">
+          <span className="wordmark__seal" aria-hidden="true">EG</span>
+          <span>ERWIN GAMALONG</span>
+        </a>
+        <p><span>&copy;</span> <FooterYear /> Made with care in the Philippines.</p>
+        <a href="#top">Back to the start</a>
+      </footer>
     </>
   );
 }
