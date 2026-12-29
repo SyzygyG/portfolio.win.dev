@@ -1,9 +1,5 @@
-"use client";
-
-import { getCurrentYear } from "@/lib/dates";
-
 export function FooterYear() {
-  const year = getCurrentYear();
+  const year = new Date().getFullYear();
 
   return (
     <time dateTime={String(year)} suppressHydrationWarning>

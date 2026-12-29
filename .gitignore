@@ -1,4 +1,7 @@
-.next
+.*
+*.md
+!README.md
+/.impeccable/
 node_modules
 out
 dist
