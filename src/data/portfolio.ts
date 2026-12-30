@@ -123,7 +123,7 @@ export const portfolio = {
       groups: [
         { name: "Data", items: ["MySQL", "MongoDB", "Firebase"] },
         { name: "Version control", items: ["Git / GitHub"] },
-        { name: "Hosting", items: ["Vercel", "Railway", "Render"] },
+        { name: "Hosting & cloud", items: ["Vercel", "Railway", "Render", "Hostinger", "Google Cloud Console"] },
       ],
     },
     {
