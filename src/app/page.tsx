@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { FooterYear } from "@/components/layout/FooterYear";
 import { ProjectRouteMap } from "@/components/portfolio/ProjectRouteMap";
+import { SectionNavigation } from "@/components/portfolio/SectionNavigation";
 import { portfolio } from "@/data/portfolio";
 
 export default function Page() {
@@ -14,13 +15,8 @@ export default function Page() {
           <span className="wordmark__seal" aria-hidden="true">EG</span>
           <span>ERWIN GAMALONG</span>
         </a>
-        <nav className="site-nav" aria-label="Main navigation">
-          <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <a className="resume-link" href={portfolio.resume} target="_blank" rel="noreferrer">
+        <SectionNavigation />
+        <a className="resume-link" href={portfolio.resume}>
           Resume
         </a>
       </header>
@@ -76,16 +72,14 @@ export default function Page() {
                   <ul className="project-stack" aria-label={project.name + " tools and methods"}>
                     {project.stack.map((item) => <li key={item}>{item}</li>)}
                   </ul>
-                  <a className="project-link" href={project.href} target="_blank" rel="noreferrer">
+                  <a className="project-link" href={project.href}>
                     {project.linkLabel}
                   </a>
                 </div>
                 <a
                   className="project-stop__image"
                   href={project.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={project.linkLabel + " (opens in a new tab)"}
+                  aria-label={project.linkLabel}
                 >
                   <Image
                     src={project.image}
@@ -138,7 +132,14 @@ export default function Page() {
             {portfolio.capabilities.map((group, index) => (
               <div className={"capability-route capability-route--" + (index + 1)} key={group.name}>
                 <h3>{group.name}</h3>
-                <ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                <div className="capability-route__groups">
+                  {group.groups.map((subgroup) => (
+                    <div className="capability-route__group" key={subgroup.name}>
+                      <h4>{subgroup.name}</h4>
+                      <ul>{subgroup.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                    </div>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
@@ -153,7 +154,6 @@ export default function Page() {
           <div className="about-ticket" aria-label="Personal note">
             <span>OFF THE ROUTE</span>
             <strong>{portfolio.copy.personalLabel}</strong>
-            <small>{portfolio.copy.personalDetail}</small>
           </div>
         </section>
 
@@ -167,7 +167,7 @@ export default function Page() {
             <a className="contact-phone" href={portfolio.phoneHref}>{portfolio.phone}</a>
             <div className="contact-socials">
               {portfolio.socials.map((social) => (
-                <a href={social.href} key={social.label} target="_blank" rel="noreferrer">
+                <a href={social.href} key={social.label}>
                   {social.label}
                 </a>
               ))}

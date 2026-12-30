@@ -1,4 +1,4 @@
-import type { PortfolioPageCopy, PortfolioRouteStop } from "@/types/portfolio";
+import type { PortfolioCapabilityGroup, PortfolioPageCopy, PortfolioRouteStop } from "@/types/portfolio";
 
 export const portfolio = {
   name: "Erwin Gamalong",
@@ -17,9 +17,8 @@ export const portfolio = {
     experienceLead: "Development, documentation, and hands-on support have been parts of the same job.",
     capabilitiesTitle: "A toolkit that travels with the work.",
     aboutTitle: "Good work is a team sport.",
-    education: "B.S. Information Technology / Quezon City University / 2026",
+    education: "B.S. Information Technology / Quezon City University /\u00a02026",
     personalLabel: "Hatsune Miku fan",
-    personalDetail: "A personal detail, not a portfolio theme.",
     contactTitle: "Let's make the next part work better.",
     contactLead: "For software, IT support, technical writing, or coordination work.",
   } satisfies PortfolioPageCopy,
@@ -44,7 +43,7 @@ export const portfolio = {
       number: "02",
       label: "QCU JOURNALS",
       title: "Publishing workflows",
-      detail: "OJS, technical writing, and SEO",
+      detail: "Journal software, documentation, and search",
       href: "#project-qcu",
       color: "pink",
     },
@@ -68,7 +67,7 @@ export const portfolio = {
       name: "Hytec Power virtual tour + CMS",
       kind: "Full-stack development / technical writing",
       description:
-        "An extensible 3D tour and content system planned around roughly 100 initial rooms, with branch, leaf, scene, point-of-interest, and model management. I documented the workflows and provided day-to-day first-line support.",
+        "An extensible 3D tour and content management system planned around roughly 100 initial rooms, with branch, leaf, scene, point-of-interest, and model management. I documented the workflows and helped users troubleshoot issues day to day.",
       stack: ["Laravel", "Angular", "Photo Sphere Viewer", "3D models"],
       image: "/images/projects/hytec-virtual-tour.png",
       imageAlt: "A classroom scene inside the Hytec Power interactive virtual tour",
@@ -80,7 +79,7 @@ export const portfolio = {
       name: "QCU Journals",
       kind: "Publishing workflow / technical assistance",
       description:
-        "Configured Open Journal Systems workflows for submissions, peer review, publication, and DOI/indexing. Search Console work contributed to more than 39,000 impressions across 30+ countries within six months.",
+        "Configured Open Journal Systems workflows for submissions, peer review, publication, and digital object identifier (DOI) and indexing workflows. Search Console work contributed to more than 39,000 impressions across 30+ countries within six months.",
       stack: ["PKP Open Journal Systems", "Google Search Console", "Workflow documentation"],
       image: "/images/projects/qcu-journals-preview.png",
       imageAlt: "Preview of the Quezon City University Journals website",
@@ -92,10 +91,10 @@ export const portfolio = {
     {
       id: "experience-hytec",
       date: "MAR - JUL 2026",
-      role: "Independent Full-Stack Developer & Technical Writer",
+      role: "Independent Full-Stack Developer & Technical\u00a0Writer",
       org: "Hytec Power Inc.",
       description:
-        "Built the initial virtual-tour and CMS structure, wrote technical references and workflow diagrams, and handled daily L1 support through calls and chat.",
+        "Built the initial virtual-tour and content management system structure, wrote technical references and workflow diagrams, and handled daily first-line support through calls and chat.",
     },
     {
       id: "experience-hytec-corporate",
@@ -103,7 +102,7 @@ export const portfolio = {
       role: "Full-Stack Developer",
       org: "Hytec Power Inc. / Corporate site & CMS",
       description:
-        "Developed reusable UI and responsive layouts; documented component structure, data handling, CMS workflows, and content updates.",
+        "Developed reusable UI and responsive layouts; documented component structure, data handling, and content management workflows.",
     },
     {
       id: "experience-qcu",
@@ -111,7 +110,7 @@ export const portfolio = {
       role: "Developer & Technical Assistant",
       org: "Quezon City University",
       description:
-        "Supported OJS setup and publishing workflows, automated email templates and notifications, and assisted with search indexing and email support.",
+        "Supported Open Journal Systems setup and publishing workflows, automated email templates and notifications, and assisted with search indexing and email support.",
     },
     {
       id: "experience-student-projects",
@@ -119,23 +118,35 @@ export const portfolio = {
       role: "Project Lead & Technical Documentation",
       org: "Student software projects",
       description:
-        "Led 5+ student teams over four academic years through requirements, delegation, programming, integration, documentation, and progress tracking.",
+        "Led 5+ student teams over four academic years through requirements, delegation, programming, integration, documentation, and keeping projects on track.",
     },
   ],
   capabilities: [
     {
       name: "Build",
-      items: ["React", "Angular", "Node.js", "PHP and Laravel", "Python", "HTML and CSS", "REST APIs"],
+      groups: [
+        { name: "Web interface", items: ["React", "Angular", "HTML and CSS"] },
+        { name: "Application", items: ["Node.js", "PHP and Laravel", "Python"] },
+        { name: "Integration", items: ["Web APIs (REST)"] },
+      ],
     },
     {
       name: "Data & delivery",
-      items: ["MySQL", "MongoDB", "Firebase", "Git / GitHub", "Vercel", "Railway", "Render"],
+      groups: [
+        { name: "Data", items: ["MySQL", "MongoDB", "Firebase"] },
+        { name: "Version control", items: ["Git / GitHub"] },
+        { name: "Hosting", items: ["Vercel", "Railway", "Render"] },
+      ],
     },
     {
       name: "Systems & teams",
-      items: ["Technical documentation", "Workflow diagrams", "Hardware and software support", "Troubleshooting", "Requirements coordination"],
+      groups: [
+        { name: "Documentation", items: ["Technical documentation", "Workflow diagrams"] },
+        { name: "IT support", items: ["Hardware and software support", "Troubleshooting"] },
+        { name: "Project work", items: ["Requirements coordination"] },
+      ],
     },
-  ],
+  ] satisfies readonly PortfolioCapabilityGroup[],
   about:
     "I like work where the technical pieces and the human handoffs both matter. I have built web features, explained systems in diagrams and guides, and helped people get unstuck when hardware or software gets in the way.",
 } as const;

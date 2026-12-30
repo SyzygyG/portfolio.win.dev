@@ -7,6 +7,14 @@ export type PortfolioRouteStop = {
   color: "blue" | "pink" | "cyan";
 };
 
+export type PortfolioCapabilityGroup = {
+  name: string;
+  groups: readonly {
+    name: string;
+    items: readonly string[];
+  }[];
+};
+
 export type PortfolioPageCopy = {
   heroAction: string;
   routeSummary: string;
@@ -20,7 +28,6 @@ export type PortfolioPageCopy = {
   aboutTitle: string;
   education: string;
   personalLabel: string;
-  personalDetail: string;
   contactTitle: string;
   contactLead: string;
 };
