@@ -1,14 +1,13 @@
-import Image from "next/image";
+import { ProjectPreview } from "@/components/portfolio/ProjectPreview";
 
-import type { PortfolioRouteStop } from "@/types/portfolio";
+import type { PortfolioRouteStop, ProjectPreviewKind } from "@/types/portfolio";
 
 type ProjectRouteMapProps = {
   stops: readonly PortfolioRouteStop[];
-  leadImage: string;
-  leadImageAlt: string;
+  leadPreview: ProjectPreviewKind;
 };
 
-export function ProjectRouteMap({ stops, leadImage, leadImageAlt }: ProjectRouteMapProps) {
+export function ProjectRouteMap({ stops, leadPreview }: ProjectRouteMapProps) {
   const [lead, second, third] = stops;
 
   return (
@@ -27,9 +26,7 @@ export function ProjectRouteMap({ stops, leadImage, leadImageAlt }: ProjectRoute
         {lead && (
           <a className="route-stop route-stop--lead" href={lead.href}>
             <span className="route-stop__meta"><span>{lead.number} / {lead.label}</span><span>START HERE</span></span>
-            <span className="route-stop__image">
-              <Image src={leadImage} alt={leadImageAlt} fill priority sizes="(max-width: 760px) 88vw, 38vw" />
-            </span>
+            <ProjectPreview className="route-stop__preview" kind={leadPreview} />
             <strong>{lead.title}</strong>
             <small>{lead.detail}</small>
           </a>

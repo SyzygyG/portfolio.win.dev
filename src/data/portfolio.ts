@@ -8,13 +8,11 @@ export const portfolio = {
     "I build useful web systems, document how they work, and help people through the parts that get in the way.",
   copy: {
     heroAction: "Start at the first stop",
-    routeSummary: "Three routes through the same work",
     routeContinue: "Continue to selected projects",
     workTitle: "The work, with the useful details attached.",
     workLead: "What shipped, what I owned, and the systems around the interface.",
-    evidenceTitle: "Proof points / in context",
-    experienceTitle: "Different stops. Connected responsibilities.",
-    experienceLead: "Development, documentation, and hands-on support have been parts of the same job.",
+    experienceTitle: "Experience",
+    experienceLead: "Development, documentation, and hands-on support across professional and academic work.",
     capabilitiesTitle: "A toolkit that travels with the work.",
     aboutTitle: "Good work is a team sport.",
     education: "B.S. Information Technology / Quezon City University /\u00a02026",
@@ -69,8 +67,7 @@ export const portfolio = {
       description:
         "An extensible 3D tour and content management system planned around roughly 100 initial rooms, with branch, leaf, scene, point-of-interest, and model management. I documented the workflows and helped users troubleshoot issues day to day.",
       stack: ["Laravel", "Angular", "Photo Sphere Viewer", "3D models"],
-      image: "/images/projects/hytec-virtual-tour.png",
-      imageAlt: "A classroom scene inside the Hytec Power interactive virtual tour",
+      preview: "hytec-tour",
       href: "https://virtual-tour.e-hytec.dev/tour",
       linkLabel: "Open the virtual tour",
     },
@@ -81,8 +78,7 @@ export const portfolio = {
       description:
         "Configured Open Journal Systems workflows for submissions, peer review, publication, and digital object identifier (DOI) and indexing workflows. Search Console work contributed to more than 39,000 impressions across 30+ countries within six months.",
       stack: ["PKP Open Journal Systems", "Google Search Console", "Workflow documentation"],
-      image: "/images/projects/qcu-journals-preview.png",
-      imageAlt: "Preview of the Quezon City University Journals website",
+      preview: "qcu-journals",
       href: "https://qcujournals.com/",
       linkLabel: "Visit QCU Journals",
     },
@@ -90,19 +86,11 @@ export const portfolio = {
   experience: [
     {
       id: "experience-hytec",
-      date: "MAR - JUL 2026",
+      date: "MAR – JUL 2026",
       role: "Independent Full-Stack Developer & Technical\u00a0Writer",
-      org: "Hytec Power Inc.",
+      org: "Hytec Power Inc. / virtual tour + corporate site",
       description:
-        "Built the initial virtual-tour and content management system structure, wrote technical references and workflow diagrams, and handled daily first-line support through calls and chat.",
-    },
-    {
-      id: "experience-hytec-corporate",
-      date: "MAR - MAY 2026",
-      role: "Full-Stack Developer",
-      org: "Hytec Power Inc. / Corporate site & CMS",
-      description:
-        "Developed reusable UI and responsive layouts; documented component structure, data handling, and content management workflows.",
+        "Built reusable interface components for the corporate site and the initial virtual-tour and content management system structure, planned for roughly 100 rooms. Documented component and user workflows, and provided daily first-line support by phone and chat.",
     },
     {
       id: "experience-qcu",

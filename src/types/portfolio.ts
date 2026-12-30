@@ -7,6 +7,8 @@ export type PortfolioRouteStop = {
   color: "blue" | "pink" | "cyan";
 };
 
+export type ProjectPreviewKind = "hytec-tour" | "qcu-journals";
+
 export type PortfolioCapabilityGroup = {
   name: string;
   groups: readonly {
@@ -17,11 +19,9 @@ export type PortfolioCapabilityGroup = {
 
 export type PortfolioPageCopy = {
   heroAction: string;
-  routeSummary: string;
   routeContinue: string;
   workTitle: string;
   workLead: string;
-  evidenceTitle: string;
   experienceTitle: string;
   experienceLead: string;
   capabilitiesTitle: string;

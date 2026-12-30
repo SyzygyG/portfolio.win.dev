@@ -1,6 +1,5 @@
-import Image from "next/image";
-
 import { FooterYear } from "@/components/layout/FooterYear";
+import { ProjectPreview } from "@/components/portfolio/ProjectPreview";
 import { ProjectRouteMap } from "@/components/portfolio/ProjectRouteMap";
 import { SectionNavigation } from "@/components/portfolio/SectionNavigation";
 import { portfolio } from "@/data/portfolio";
@@ -37,13 +36,11 @@ export default function Page() {
 
             <ProjectRouteMap
               stops={portfolio.routeStops}
-              leadImage={lead.image}
-              leadImageAlt={lead.imageAlt}
+              leadPreview={lead.preview}
             />
           </div>
 
           <div className="hero-foot">
-            <span>{portfolio.copy.routeSummary}</span>
             <a href="#work">{portfolio.copy.routeContinue}</a>
           </div>
         </section>
@@ -77,24 +74,20 @@ export default function Page() {
                   </a>
                 </div>
                 <a
-                  className="project-stop__image"
+                  className="project-stop__preview-link"
                   href={project.href}
                   aria-label={project.linkLabel}
                 >
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt}
-                    fill
-                    sizes="(max-width: 760px) 92vw, 51vw"
+                  <ProjectPreview
+                    className="project-stop__preview"
+                    kind={project.preview}
                   />
-                  <span className="image-caption">{project.kind}</span>
                 </a>
               </article>
             ))}
           </div>
 
           <aside className="evidence-strip" aria-label="Project evidence">
-            <p className="evidence-strip__title">{portfolio.copy.evidenceTitle}</p>
             {portfolio.proof.map((item) => (
               <div className="evidence-point" key={item.label}>
                 <strong>{item.value}</strong>
