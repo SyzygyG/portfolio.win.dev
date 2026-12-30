@@ -3,6 +3,7 @@ import { ProjectPreview } from "@/components/portfolio/ProjectPreview";
 import { ProjectRouteMap } from "@/components/portfolio/ProjectRouteMap";
 import { SectionNavigation } from "@/components/portfolio/SectionNavigation";
 import { portfolio } from "@/data/portfolio";
+import Image from "next/image";
 
 export default function Page() {
   const lead = portfolio.projects[0];
@@ -144,10 +145,17 @@ export default function Page() {
             <p>{portfolio.about}</p>
             <p className="education-line">{portfolio.copy.education}</p>
           </div>
-          <div className="about-ticket" aria-label="Personal note">
-            <span>OFF THE ROUTE</span>
-            <strong>{portfolio.copy.personalLabel}</strong>
-          </div>
+          <figure className="about-art">
+            {/* User-provided artwork cropped to a silhouette; commercial use and no attribution are confirmed. */}
+            <Image
+              src="/images/personal-miku-silhouette.png"
+              alt={portfolio.copy.personalLabel}
+              width={790}
+              height={330}
+              sizes="(max-width: 760px) 220px, 270px"
+              unoptimized
+            />
+          </figure>
         </section>
 
         <section className="contact-section" id="contact" aria-labelledby="contact-title">

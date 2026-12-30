@@ -138,9 +138,8 @@ button,input,textarea,select{font:inherit}
 .education-line{font-size:13px!important;font-weight:800}
 .education-line{text-wrap:balance}
 .education-line span{padding:0 7px;color:var(--blue)}
-.about-ticket{display:flex;flex-direction:column;gap:7px;padding:18px;background:var(--paper);border:2px solid var(--ink)}
-.about-ticket span{font-family:var(--mono);font-size:11px;line-height:1.5}
-.about-ticket strong{font-family:var(--display);font-size:27px;font-weight:600}
+.about-art{width:min(100%,270px);margin:0;justify-self:end}
+.about-art img{display:block;width:100%;height:auto}
 
 .contact-section{display:grid;grid-template-columns:1fr minmax(300px,.8fr);gap:50px;align-items:end;padding:clamp(72px,10vw,132px) clamp(24px,10vw,150px);background:var(--blue);color:var(--paper)}
 .contact-copy h2{font-size:clamp(58px,7vw,94px)}
@@ -234,7 +233,7 @@ button,input,textarea,select{font:inherit}
   .about-copy h2{font-size:clamp(50px,12vw,68px)}
   .about-copy>p{font-size:15px}
   .education-line{line-height:1.8}
-  .about-ticket{max-width:360px}
+  .about-art{width:min(220px,100%);justify-self:start}
   .contact-section{grid-template-columns:1fr;gap:32px;padding:65px 22px}
   .contact-copy h2{font-size:clamp(58px,14vw,80px)}
   .contact-email{font-size:clamp(16px,4.5vw,22px)}
