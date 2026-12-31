@@ -313,15 +313,17 @@
       <div class="notes-actions">
         <button class="btn" id="showWall" type="button">read notes <span id="notesCount">0</span></button>
         <button class="btn" id="showForm" type="button" hidden>leave a note</button>
-        <button class="btn" id="ownerToggle" type="button" aria-expanded="false" aria-controls="ownerPanel">owner</button>
+        <button class="btn" id="ownerToggle" type="button" aria-label="Private options" title="Private options"
+          aria-expanded="false" aria-pressed="false" aria-controls="ownerPanel">•••</button>
         <button class="btn" id="closeNotes" type="button">close</button>
       </div>
     </header>
     <div class="owner-panel" id="ownerPanel" hidden>
-      <label for="ownerToken">Owner key</label>
-      <input id="ownerToken" type="password" autocomplete="current-password" placeholder="Cloudflare owner key">
+      <label for="ownerToken">Access code</label>
+      <input id="ownerToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"
+        placeholder="enter access code">
       <button class="btn primary" id="unlockOwner" type="button">unlock</button>
-      <button class="btn" id="lockOwner" type="button" hidden>lock</button>
+      <button class="btn" id="lockOwner" type="button" hidden>lock controls</button>
       <span id="ownerState" role="status" aria-live="polite"></span>
     </div>
     <div class="notes-state" id="notesState"></div>
@@ -334,7 +336,7 @@
         <button class="btn primary" id="saveNote" type="button">pin it</button>
       </div>
     </section>
-    <section class="notes-wall" id="notesWall" aria-label="Pinned visitor notes" hidden></section>
+    <section class="notes-wall" id="notesWall" aria-label="Notes left by other people" hidden></section>
   </div>
 </div>
 

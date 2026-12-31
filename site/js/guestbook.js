@@ -104,9 +104,9 @@ function setView(view){
   wall.hidden=!reading;
   $("#showWall").hidden=reading;
   $("#showForm").hidden=!reading;
-  notesTitle.textContent=reading?"Guestbook wall":"Leave a note";
+  notesTitle.textContent=reading?"Notes left by other people":"Leave a note";
   notesCaption.textContent=reading
-    ?"Little notes from people who stopped by. Erwin's featured notes stay at the top."
+    ?"Little notes from people who stopped by the site! >.<"
     :"Leave a little note for Erwin. Your message stays on this device if the guestbook is offline.";
   if(reading){
     if(!notesLoaded&&!notesPromise)loadNotes();
@@ -140,7 +140,8 @@ function lockOwner(){
   ownerMode=false;
   $("#ownerToken").value="";
   $("#lockOwner").hidden=true;
-  $("#ownerToggle").textContent="owner";
+  $("#ownerToggle").textContent="•••";
+  $("#ownerToggle").setAttribute("aria-pressed","false");
   ownerPanel.hidden=true;
   $("#ownerToggle").setAttribute("aria-expanded","false");
   ownerState.textContent="";
@@ -161,7 +162,7 @@ function toggleFeatured(note,button){
       button.disabled=false;
       if(result.status===401){
         lockOwner();
-        PG.toast("Owner access expired. Unlock again to manage notes.");
+        PG.toast("Access expired. Enter your code again.");
       }
       else PG.toast("Could not update that note. Try again.");
       return;
@@ -203,9 +204,9 @@ $("#ownerToggle").addEventListener("click",function(){
 });
 $("#unlockOwner").addEventListener("click",function(){
   var token=$("#ownerToken").value.trim();
-  if(!token){ownerState.textContent="Enter the owner key to continue.";return}
+  if(!token){ownerState.textContent="Enter the access code to continue.";return}
   this.disabled=true;
-  ownerState.textContent="checking owner key…";
+  ownerState.textContent="checking access…";
   fetch("/api/owner",{headers:{"authorization":"Bearer "+token},cache:"no-store"})
     .then(function(r){
       return r.json().then(function(data){return {ok:r.ok,status:r.status,data:data}});
@@ -213,19 +214,19 @@ $("#unlockOwner").addEventListener("click",function(){
     .then(function(result){
       if(!result.ok){
         ownerState.textContent=result.status===503
-          ?"Owner controls are not configured on this Cloudflare deployment."
-          :result.status===401?"That owner key did not match.":"Could not verify owner access. Try again.";
+          ?"Private controls aren't available right now."
+          :result.status===401?"Code not recognized. Check it and try again.":"Couldn't verify access. Try again.";
         return;
       }
       ownerKey=token;
       ownerMode=true;
       $("#ownerToken").value="";
       $("#lockOwner").hidden=false;
-      $("#ownerToggle").textContent="owner ✓";
-      ownerState.textContent="Owner controls unlocked for this tab.";
+      $("#ownerToggle").setAttribute("aria-pressed","true");
+      ownerState.textContent="Private controls unlocked for this session.";
       renderNotes(cachedNotes,liveMode?"live":"local");
     }).catch(function(){
-      ownerState.textContent="Could not reach the guestbook. Try again.";
+      ownerState.textContent="Couldn't check the code. Check your connection and try again.";
     }).then(function(){
       $("#unlockOwner").disabled=false;
     });
