@@ -286,6 +286,7 @@
   <div class="foot-credit">
     <span class="made"><b>drawn in code, built by hand</b></span>
     <span>© 2027 Erwin Gamaliel Gamalong · Quezon City · desk last tidied <span id="tidied">today</span></span>
+    <span class="visitor-count" title="Approximate page visits; repeat visits count" aria-live="polite">visits: <span id="visitorCount">counting…</span></span>
   </div>
 </footer>
 
@@ -304,19 +305,36 @@
 <!-- notes -->
 <div class="notes-overlay" id="notesOverlay" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
   <div class="notes-box">
-    <h3 id="notesTitle">Leave a note</h3>
-    <p class="sub">Signed notes are shown here with the others' notes! ^.^ Tell me what you think or just say hello!</p>
-    <input id="noteName" maxlength="40" placeholder="name (or stay mysterious)">
-    <textarea id="noteText" maxlength="240" placeholder="type something nice…"></textarea>
-    <div class="row">
-      <span class="count"><span id="noteCount">0</span>/240</span>
-      <div class="btns">
-        <button class="btn" id="closeNotes">close</button>
-        <button class="btn primary" id="saveNote">pin it</button>
+    <header class="notes-topbar">
+      <div class="notes-heading">
+        <h3 id="notesTitle" tabindex="-1">Leave a note</h3>
+        <p class="notes-caption" id="notesCaption">Leave a little note for Erwin. Your message stays on this device if the guestbook is offline.</p>
       </div>
+      <div class="notes-actions">
+        <button class="btn" id="showWall" type="button">read notes <span id="notesCount">0</span></button>
+        <button class="btn" id="showForm" type="button" hidden>leave a note</button>
+        <button class="btn" id="ownerToggle" type="button" aria-expanded="false" aria-controls="ownerPanel">owner</button>
+        <button class="btn" id="closeNotes" type="button">close</button>
+      </div>
+    </header>
+    <div class="owner-panel" id="ownerPanel" hidden>
+      <label for="ownerToken">Owner key</label>
+      <input id="ownerToken" type="password" autocomplete="current-password" placeholder="Cloudflare owner key">
+      <button class="btn primary" id="unlockOwner" type="button">unlock</button>
+      <button class="btn" id="lockOwner" type="button" hidden>lock</button>
+      <span id="ownerState" role="status" aria-live="polite"></span>
     </div>
     <div class="notes-state" id="notesState"></div>
-    <div class="notes-wall" id="notesWall"></div>
+    <section class="note-form" id="noteForm" aria-label="Write a guestbook note">
+      <h4 class="note-form-title">your note</h4>
+      <input id="noteName" maxlength="40" placeholder="name (or stay mysterious)" aria-label="Your name">
+      <textarea id="noteText" maxlength="240" placeholder="type something nice…" aria-label="Your note"></textarea>
+      <div class="row">
+        <span class="count"><span id="noteCount">0</span>/240</span>
+        <button class="btn primary" id="saveNote" type="button">pin it</button>
+      </div>
+    </section>
+    <section class="notes-wall" id="notesWall" aria-label="Pinned visitor notes" hidden></section>
   </div>
 </div>
 
