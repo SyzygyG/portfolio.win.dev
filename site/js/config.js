@@ -39,16 +39,25 @@ PG.restoreDefaults=function(){
     Object.assign(d,PG.DESK_DEFAULTS[i]);
   });
 };
-/* FILL ME (miku lines): your own lines here */
+/* Miku's little desk-side asides: silly, standalone, and unrelated to the portfolio. */
 PG.MIKU_LINES=[
-  "Hi. I'm Miku. I supervise the keyboard.",
-  "Erwin built this desk pixel by pixel. I checked.",
-  "The tour platform launched with a hundred rooms. I counted.",
-  "Careful with the coffee. It's been refilled more times than the docs.",
-  "I don't move. I supervise.",
-  "Docs first, code second. House rules.",
-  "Something broken? There's a manual. No manual? He'll write one.",
-  "Press Enter on me and I'll keep talking."
+  "You clicked me! I was just standing here being extremely clickable.",
+  "This mug and I are in a staring contest. It's getting intense.",
+  "Breaking news: you are doing a great job being here.",
+  "If I had a coin for every click, I'd have... one more coin!",
+  "I tried to sit down, but I don't have knees.",
+  "I put an invisible sticker on your screen. It looks great.",
+  "Do you think clouds know they're clouds, or is it a surprise?",
+  "I declare this desk a spaceship. You're co-captain. No take-backs.",
+  "A tiny high-five for you. Please imagine the sound effect.",
+  "I was going to count to ten, but I got distracted by being cute.",
+  "Somewhere, a duck is having a very productive day.",
+  "The papers are pretending to be a very flat sandwich.",
+  "I have no plans today. It's going perfectly.",
+  "You have excellent click timing. Very professional.",
+  "I'm not saying the mug is haunted, but it keeps looking at me.",
+  "I would tell you a joke about a pencil, but it's pointless.",
+  "Plot twist: this is actually a tiny Miku fan club. Welcome!",
 ];
 return PG;
 })(window.PG||{});
